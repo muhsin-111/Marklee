@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARK LEE | Premium Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">MARK LEE</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#footer">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="https://wa.me/7907287563" target="_blank" class="whatsapp-icon-top">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero-slider">
+        <div class="slide active">
+            <div class="slide-content">
+                <h2>🔥 MIDNIGHT MEGA SALE</h2>
+                <p>Up to 40% OFF on Shoe Racks</p>
+                <a href="#products" class="btn">Shop Now</a>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Smart Foldable Iron Table</h2>
+                <p>Space Saving Design</p>
+                <a href="#products" class="btn">Order Now</a>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Kitchen Essentials Combo Offer</h2>
+                <p>Limited Time Discount</p>
+                <a href="#products" class="btn">Grab the Deal</a>
+            </div>
+        </div>
+        <button class="slider-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="slider-btn next" onclick="changeSlide(1)">&#10095;</button>
+    </section>
+
+    <section id="categories" class="section container reveal">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Shoe Rack">
+                <h3>Shoe Rack</h3>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Foldable Iron Table">
+                <h3>Foldable Iron Table</h3>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Cleaning Products">
+                <h3>Cleaning Products</h3>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1584990347449-a6fb73658eb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Cooker">
+                <h3>Cooker</h3>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1556910103-1c02745a872e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Kitchen Items">
+                <h3>Kitchen Items</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="section bg-light reveal">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div id="product-container" class="product-grid"></div>
+        </div>
+    </section>
+
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>Complete Your Order</h2>
+            <form id="order-form" onsubmit="submitOrder(event)">
+                <div class="form-group readonly-group">
+                    <label>Product</label>
+                    <input type="text" id="modal-product-name" readonly>
+                </div>
+                <div class="form-row">
+                    <div class="form-group readonly-group">
+                        <label>Code</label>
+                        <input type="text" id="modal-product-code" readonly>
+                    </div>
+                    <div class="form-group readonly-group">
+                        <label>Price (₹)</label>
+                        <input type="text" id="modal-product-price" readonly>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="customer-name" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="customer-phone" required placeholder="Enter your WhatsApp number">
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address</label>
+                    <textarea id="customer-address" rows="3" required placeholder="Enter complete address"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="order-quantity" value="1" min="1" required>
+                </div>
+                <button type="submit" class="btn btn-full"><i class="fab fa-whatsapp"></i> Confirm Order</button>
+            </form>
+        </div>
+    </div>
+
+    <a href="https://wa.me/7907287563" target="_blank" class="floating-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer id="footer" class="footer reveal">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>MARK LEE</h3>
+                <p>Premium quality home and kitchen essentials designed for modern living. Elevate your lifestyle with our curated collections.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#products">Products</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-phone"></i> +91 7907287563</p>
+                <p><i class="fas fa-envelope"></i> info@marklee.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Premium Tower, Business Hub</p>
+            </div>
+            <div class="footer-col">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MARK LEE. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
